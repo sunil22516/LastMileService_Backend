@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/servicehub
+      DB_USERNAME: servicehub
+      DB_PASSWORD: servicehub
+      JWT_SECRET: ChangeThisToARealSecretInProductionMinimum32Chars
+      JWT_EXPIRATION_MS: 86400000
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: servicehub
+      POSTGRES_USER: servicehub
+      POSTGRES_PASSWORD: servicehub
+    ports:
+      - "5432:5432"
+    volumes:
+      - servicehub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U servicehub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  servicehub_pgdata:

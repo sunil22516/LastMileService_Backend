@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "ServiceHub API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "customerToken", "value": "" },
+    { "key": "technicianToken", "value": "" },
+    { "key": "jobId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Anita Sharma\",\"email\":\"anita@test.com\",\"password\":\"pass123\",\"role\":\"CUSTOMER\"}"
+        }
+      }
+    },
+    {
+      "name": "Register Technician",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"fullName\":\"Raju Verma\",\"email\":\"raju@test.com\",\"password\":\"pass123\",\"role\":\"TECHNICIAN\"}"
+        }
+      }
+    },
+    {
+      "name": "Login Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"anita@test.com\",\"password\":\"pass123\"}"
+        }
+      }
+    },
+    {
+      "name": "Login Technician",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"raju@test.com\",\"password\":\"pass123\"}"
+        }
+      }
+    },
+    {
+      "name": "List Categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/categories"
+      }
+    },
+    {
+      "name": "Create Job (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{customerToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/jobs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"categoryId\":1,\"description\":\"Fan not working\",\"location\":\"Dwarka, Delhi\",\"price\":300}"
+        }
+      }
+    },
+    {
+      "name": "List Open Jobs (Technician)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{technicianToken}}" }],
+        "url": "{{baseUrl}}/api/jobs/open"
+      }
+    },
+    {
+      "name": "Accept Job (Technician)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{technicianToken}}" }],
+        "url": "{{baseUrl}}/api/jobs/{{jobId}}/accept"
+      }
+    },
+    {
+      "name": "Start Job (Technician)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{technicianToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/jobs/{{jobId}}/status",
+        "body": { "mode": "raw", "raw": "{\"status\":\"IN_PROGRESS\"}" }
+      }
+    },
+    {
+      "name": "Complete Job (Technician)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{technicianToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/jobs/{{jobId}}/status",
+        "body": { "mode": "raw", "raw": "{\"status\":\"COMPLETED\"}" }
+      }
+    },
+    {
+      "name": "Leave Review (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{customerToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/reviews",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jobId\":{{jobId}},\"rating\":5,\"comment\":\"Quick and professional\"}"
+        }
+      }
+    }
+  ]
+}
